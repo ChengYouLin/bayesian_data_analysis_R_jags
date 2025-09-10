@@ -1,0 +1,12 @@
+
+  model{
+    # Likelihood function
+    # 通過和不通過（二項式分布）
+    for(i in 1:N){
+      scores[i] ~ dbin(theta, testItems)
+    }
+    
+    # Priors
+    # 每次試驗（每個問題）的正確回答的概率(0~1)
+    theta ~ dbeta(1, 1)
+  }

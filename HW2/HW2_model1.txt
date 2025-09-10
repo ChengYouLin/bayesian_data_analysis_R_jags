@@ -1,0 +1,22 @@
+
+  model{
+    # Likelihood function
+    for(i in 1:m){
+      # 只有選中和沒選中兩種可能，所以用二項式分布
+      K[i] ~ dbin(theta, Nk)
+    }
+    
+    # 訪問的學生將有相對應的回收機率
+    Nk ~ dcat(Pi)
+    
+    # Priors
+    
+    # estimate 'ratio'
+    theta ~ dbeta(1, 1)
+    
+    # estiimate 'number of surveys'
+    # 學生訪問的數量，影響被抽中的機率
+    for(i in 1:N){
+      Pi[i] <- 1/N
+    }
+  }

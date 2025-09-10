@@ -1,0 +1,18 @@
+
+  model{
+    # Likelihood function
+    # 通過和不通過（二項式分布）
+    for(i in 1:N1){
+      scores1[i] ~ dbin(theta1, testItems)
+    }
+    for(i in 1:N2){
+      scores2[i] ~ dbin(theta2, testItems)
+    }
+    
+    # Priors
+    theta1 ~ dbeta(1, 1)
+    theta2 ~ dbeta(1, 1)
+    
+    # Difference
+    diff <- theta1 - theta2
+  }
